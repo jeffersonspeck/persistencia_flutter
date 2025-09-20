@@ -31,8 +31,9 @@ dependencies:
   flutter:
     sdk: flutter
   sqflite:
+  path: ^1.8.3
   path_provider: ^2.1.1 # Necessário para Android/iOS/Desktop
-  # Adicione estas dependências para suporte a desktop e web
+  get_it: ^7.7.0 # Dependency Injection
   sqflite_common_ffi: ^2.3.0
   sqflite_common_ffi_web: 1.0.1
 
