@@ -1,0 +1,73 @@
+@startuml
+title Diagrama de Classes - Projeto Pessoas
+
+' Camada de Apresentação
+class PessoasPage {
+  - PessoaStore store
+  - _formKey
+  - _nomeCtrl
+  - _idadeCtrl
+  - _editingId
+  - _isSaving
+  --
+  + initState()
+  + dispose()
+  + _limparFormulario()
+  + _refresh()
+  + _salvar()
+  + _apagar()
+  + _carregarParaEdicao()
+  + build()
+}
+
+' Camada de Estado
+class PessoaStore {
+  - PessoaRepository repository
+  - ValueNotifier<List<Pessoa>> pessoas
+  - ValueNotifier<bool> isLoading
+  --
+  + PessoaStore(repository)
+  + loadPessoas()
+}
+
+' Camada de Domínio
+interface PessoaRepository {
+  + getAll(): Future<Result<List<Pessoa>>>
+  + insert(pessoa: Pessoa): Future<Result<int>>
+  + update(pessoa: Pessoa): Future<Result<void>>
+  + delete(id: int): Future<Result<void>>
+}
+
+class PessoaRepositoryImpl {
+  - PessoaDao _pessoaDao
+  + getAll()
+  + insert(pessoa: Pessoa)
+  + update(pessoa: Pessoa)
+  + delete(id: int)
+}
+
+' Camada de Dados
+class PessoaDao {
+  + getAll()
+  + insert(pessoa: Pessoa)
+  + update(pessoa: Pessoa)
+  + delete(id: int)
+}
+
+class AppDatabaseFactory {
+  - static const String _dbName
+  - static const String _table
+  - static Database? _db
+  --
+  + static Future<Database> database
+  + static Future<Database> _initDB()
+}
+
+' Relacionamentos
+PessoasPage --> PessoaStore
+PessoaStore --> PessoaRepository
+PessoaRepositoryImpl ..|> PessoaRepository
+PessoaRepositoryImpl --> PessoaDao
+PessoaDao --> AppDatabaseFactory
+AppDatabaseFactory --> Database
+@enduml
